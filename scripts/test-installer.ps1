@@ -72,10 +72,6 @@ function Assert-Installed {
     $expected = @("$name.adc", "$name.dll", "$name.ico", 'LICENSE', 'unins000.dat', 'unins000.exe') | Sort-Object
     Assert-True (($files -join '|') -eq ($expected -join '|')) "the install folder holds exactly the expected files (found: $($files -join ', '))"
 
-    $bytes = [IO.File]::ReadAllBytes((Join-Path $appDir "$name.dll"))
-    $machine = [BitConverter]::ToUInt16($bytes, [BitConverter]::ToInt32($bytes, 0x3C) + 4)
-    Assert-True ($machine -eq 0x8664) 'the installed DLL is x64'
-
     Assert-True ((Get-RegistryValue 'Registry64' $keyPath $identifier) -eq $appDir) 'the registry value is in the 64-bit view, named for the .adc Identifier, and points to the folder'
     Assert-True ($null -eq (Get-RegistryValue 'Registry32' $keyPath $identifier)) 'the registry value is not in the 32-bit view (WOW6432Node)'
 

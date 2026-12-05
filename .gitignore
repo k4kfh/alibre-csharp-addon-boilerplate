@@ -12,7 +12,6 @@ third_party/
 alibre-sdk/
 AlibreX*
 AlibreAddOn*.dll
-AlibreAddOn*.tlb
 DevExpress*.dll
 *.tlb
 
