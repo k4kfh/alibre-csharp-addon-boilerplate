@@ -21,6 +21,11 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
+# MSBuild splits /p: values on ';' and ',', so they're escaped here (% first).
+function ConvertTo-MSBuildValue([string] $Value) {
+    $Value.Replace('%', '%25').Replace(';', '%3B').Replace(',', '%2C')
+}
+
 $repo = Split-Path -Parent $PSScriptRoot
 $addOnDir = Join-Path $repo 'src\AddOn'
 $stageDir = Join-Path $repo 'artifacts\stage'
@@ -59,8 +64,8 @@ else {
     if (-not $msbuild) { throw "MSBuild wasn't found. Install Visual Studio with .NET desktop development." }
 
     & $msbuild (Join-Path $addOnDir 'AddOn.sln') /t:Rebuild /nologo /v:m `
-        "/p:Configuration=$Configuration" /p:Platform=x64 "/p:AlibreSdkDir=$sdkDir" "/p:AddOnVersion=$Version" `
-        "/p:AddOnName=$name" "/p:AddOnFriendlyName=$($project.FriendlyName)" "/p:AddOnTitle=$($project.Title)" "/p:AddOnPublisher=$($project.Publisher)" "/p:AddOnCopyright=$($project.Copyright)"
+        "/p:Configuration=$Configuration" /p:Platform=x64 "/p:AlibreSdkDir=$(ConvertTo-MSBuildValue $sdkDir)" "/p:AddOnVersion=$Version" `
+        "/p:AddOnName=$(ConvertTo-MSBuildValue $name)" "/p:AddOnFriendlyName=$(ConvertTo-MSBuildValue $project.FriendlyName)" "/p:AddOnTitle=$(ConvertTo-MSBuildValue $project.Title)" "/p:AddOnPublisher=$(ConvertTo-MSBuildValue $project.Publisher)" "/p:AddOnCopyright=$(ConvertTo-MSBuildValue $project.Copyright)"
     if ($LASTEXITCODE -ne 0) { throw "The build failed (exit code $LASTEXITCODE)." }
 
     Copy-Item -LiteralPath (Join-Path $addOnDir "bin\$Configuration\$name.dll") -Destination $stagedDll

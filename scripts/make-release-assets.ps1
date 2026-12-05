@@ -36,7 +36,7 @@ Close Alibre Design, open PowerShell as administrator, go to this folder, and ru
 
     powershell -ExecutionPolicy Bypass -File .\install.ps1
 
-Then start Alibre Design. To remove the add-on, close Alibre Design and run uninstall.ps1 the same way.
+Then start Alibre Design. To remove the add-on, close Alibre Design and run install.ps1 with -Uninstall the same way.
 
 The Setup program is the recommended way to install:
 $($project.ReleasesUrl)

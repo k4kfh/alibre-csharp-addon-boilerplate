@@ -75,42 +75,32 @@ $detailsValue = if (@($DescriptionDetails).Count -eq 0) { '@()' } else {
     "@(`r`n" + ((@($DescriptionDetails) | ForEach-Object { '        ' + (Format-Value $_) }) -join "`r`n") + "`r`n    )"
 }
 
-$projectFile = @"
-# Everything that identifies this add-on, in one place. The build copies these into the .adc file, the DLL's
-# properties, the installer and the portable ZIP. The version isn't here: it comes from the release tag.
-@{
-    # File name for the DLL, .adc and installer, and the install folder's name. Letters and digits only.
-    AddOnName        = $(Format-Value $AddOnName)
-    # The name shown in Alibre's ribbon and Add-On Manager.
-    FriendlyName     = $(Format-Value $FriendlyName)
-    # The name shown by the installer and in Windows' Installed apps list.
-    Title            = $(Format-Value $title)
-    Description      = $(Format-Value $Description)
-    Publisher        = $(Format-Value $publisher)
-    # The notice must also appear in LICENSE; scripts\verify-binary.ps1 checks that it does.
-    Copyright        = $(Format-Value $copyright)
-    # The Copyright field in Alibre's Add-On Manager. It must include the notice above. Change it if your add-on
-    # uses another license, or its source code isn't public.
-    CopyrightText    = $(Format-Value $CopyrightText)
-    # Lines for the Add-On Manager's description, after Description and the version line. Use @() for none.
-    DescriptionDetails = $detailsValue
-    SourceUrl       = $(Format-Value $url)
-    ReportProblemUrl = $(Format-Value "$url/issues/new")
-    ReleasesUrl      = $(Format-Value "$url/releases")
-
-    # Each add-on needs its own GUIDs. Never change them after your first release: upgrades and uninstalls
-    # depend on them, and two add-ons sharing an Identifier overwrite each other in Alibre.
-    Identifier       = '$(New-Guid-Text)'
-    InstallerAppId   = '$(New-Guid-Text)'
-
-    # Which files to use from the private repository holding Alibre's DLLs. See BUILD-SYSTEM.md. That
-    # repository's name isn't here: it's in the ALIBRE_SDK_REPOSITORY secret, so it stays out of public view.
-    # SdkCommit is a full commit SHA, so a build can't change Alibre versions without an edit here.
-    SdkCommit       = ''
-    SdkFolder        = 'v28'
+# Edit the values in place so comments and keys added to project.psd1 carry over to new projects.
+# Match the quoted value, not the line end: in .NET regex, $ doesn't match before the file's CRLF.
+$projectPath = Join-Path $repo 'project.psd1'
+$projectFile = [IO.File]::ReadAllText($projectPath)
+function Set-Key([string] $Key, [string] $Value, [string] $Old = "'(?:[^']|'')*'") {
+    $found = [regex]"(?m)^([ \t]*$Key[ \t]*=[ \t]*)$Old"
+    if ($found.Matches($projectFile).Count -ne 1) { throw "project.psd1 must have exactly one $Key entry." }
+    # An evaluator, because a replacement string would treat a `$` in a value as special.
+    $script:projectFile = $found.Replace($projectFile, [Text.RegularExpressions.MatchEvaluator]{ param($m) $m.Groups[1].Value + $Value })
 }
-"@
-[IO.File]::WriteAllText((Join-Path $repo 'project.psd1'), $projectFile)
+Set-Key AddOnName (Format-Value $AddOnName)
+Set-Key FriendlyName (Format-Value $FriendlyName)
+Set-Key Title (Format-Value $title)
+Set-Key Description (Format-Value $Description)
+Set-Key Publisher (Format-Value $publisher)
+Set-Key Copyright (Format-Value $copyright)
+Set-Key CopyrightText (Format-Value $CopyrightText)
+# Either @() or @( ... ) ending at a line holding only a ), since a value can contain one.
+Set-Key DescriptionDetails $detailsValue '@\(\)|@\(\r?\n(?:[^\r\n]*\r?\n)*?[ \t]*\)'
+Set-Key SourceUrl (Format-Value $url)
+Set-Key ReportProblemUrl (Format-Value "$url/issues/new")
+Set-Key ReleasesUrl (Format-Value "$url/releases")
+Set-Key Identifier (Format-Value (New-Guid-Text))
+Set-Key InstallerAppId (Format-Value (New-Guid-Text))
+Set-Key SdkCommit "''"
+[IO.File]::WriteAllText($projectPath, $projectFile)
 
 $licensePath = Join-Path $repo 'LICENSE'
 $licenseFileText = [IO.File]::ReadAllText($licensePath)

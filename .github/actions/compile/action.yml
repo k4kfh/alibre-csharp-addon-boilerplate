@@ -35,14 +35,10 @@ runs:
         ssh-key: ${{ inputs.deploy-key }}
         path: alibre-sdk
         persist-credentials: false
-    - name: Check the Alibre files
-      shell: powershell
-      env:
-        ALIBRE_SDK_DIR: ${{ github.workspace }}\alibre-sdk\${{ steps.sdk.outputs.folder }}
-      run: ./scripts/resolve-sdk.ps1 -GitHubEnv $env:GITHUB_ENV
     - name: Build
       shell: powershell
       env:
+        ALIBRE_SDK_DIR: ${{ github.workspace }}\alibre-sdk\${{ steps.sdk.outputs.folder }}
         VERSION: ${{ inputs.version }}
       run: ./scripts/build.ps1 -Version $env:VERSION
     - name: Verify staged files

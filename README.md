@@ -54,7 +54,7 @@ powershell -ExecutionPolicy Bypass -File .\deploy\install.ps1
 ```
 
 Start Alibre. **Dummy Add-On** is on the ribbon's Add-ons tab. To remove it, close Alibre and run
-`deploy\uninstall.ps1` the same way.
+`deploy\install.ps1 -Uninstall` the same way.
 
 ## Licensing
 

@@ -142,9 +142,7 @@ flowchart LR
 
 ## How a release works
 
-Add a `## [X.Y.Z]` section to `CHANGELOG.md`, push it to `main`, and run
-`scripts/publish-release.ps1 -Version X.Y.Z`. CI does the rest, and versions starting with `0.` are marked as
-pre-releases. [RELEASING.md](RELEASING.md) walks through each step.
+[RELEASING.md](RELEASING.md) is the step-by-step guide to publishing a release.
 
 ```mermaid
 sequenceDiagram
@@ -170,9 +168,6 @@ sequenceDiagram
     R->>R: Make the ZIP and checksums
     R->>P: Publish the release
 ```
-
-If any step fails, nothing is published, and you can delete the tag and try again. Once a version has been
-published, don't reuse its tag: release a new version instead.
 
 ## Keys and secrets in plain terms
 
@@ -241,45 +236,13 @@ The README and changelog are written by hand, so update those separately.
 
 ## What gets checked
 
-| Script | When | Checks |
-|---|---|---|
-| `scripts/verify-binary.ps1` | Every build | Only the expected files are staged. The DLL is x64 and has Alibre's entry points. The version, details and add-on GUID all match `project.psd1`. The copyright notice matches `LICENSE`. A copy of this boilerplate isn't still using its GUIDs. |
-| `scripts/test-installer.ps1` | Every Installer Test and release | Install, upgrade and uninstall work. The registry value is in the 64-bit view. Other add-ons' registry values are left alone. |
-
-CI can't actually launch and use Alibre, so **it can't tell you whether the add-on works inside Alibre**. You as the developer still need to install each release candidate and try it by hand - the automated testing just takes some of the load off you by checking the easy backend details, like "does it compile?" and "does the installer put the files where it's supposed to?"
-
-## Where things are
-
-```text
-project.psd1                  Everything that identifies the add-on
-CHANGELOG.md                  Release notes come from here
-RELEASING.md                  Step-by-step guide to publishing a release
-src/AddOn/                    The add-on's code, project file, icon and .adc template
-deploy/                       Install and uninstall scripts for manual installs
-installer/setup.iss           Inno Setup script for the Setup program
-scripts/
-  new-project.ps1             Turns a copy of this boilerplate into your project
-  resolve-sdk.ps1             Finds Alibre's DLLs and lists the ones required
-  build.ps1                   Compiles and fills artifacts/stage
-  verify-binary.ps1           Checks artifacts/stage
-  build-installer.ps1         Builds the Setup program
-  test-installer.ps1          Installs, upgrades and uninstalls for real
-  make-release-assets.ps1     Makes the ZIP and checksums
-  publish-release.ps1         Checks the repo and pushes the version tag
-  placeholder/                Placeholder DLL for testing the installer
-  templates/                  The README that new-project.ps1 starts you with
-.github/
-  actions/compile/            Fetches the DLLs, compiles and verifies
-  actions/package/            Builds and tests the installer, and makes the release files
-  workflows/ci.yml            Runs on pushes and pull requests
-  workflows/release.yml       Runs on version tags
-```
+`scripts/verify-binary.ps1` checks every build: only the expected files are staged, the DLL is x64 and has Alibre's entry points, the version, details and add-on GUID match `project.psd1`, the copyright notice matches `LICENSE`, and a copy of this boilerplate isn't still using its GUIDs.
 
 ## Setting up compiling in CI
 
 Do this once for your add-on. You need the [GitHub CLI](https://cli.github.com), signed in.
 
-2. **Create a private repository** for the proprietary Alibre DLLs, such as `MY-GITHUB-USERNAME/alibre-proprietary-sdk-files`. You'll need a licensed
+1. **Create a private repository** for the proprietary Alibre DLLs, such as `MY-GITHUB-USERNAME/alibre-proprietary-sdk-files`. You'll need a licensed
    copy of Alibre Design, because the files come from its install folder:
 
    ```text
@@ -307,10 +270,10 @@ Do this once for your add-on. You need the [GitHub CLI](https://cli.github.com),
    ./scripts/build.ps1 -Version 0.0.0
    ```
 
-3. **Fill in `project.psd1`:** set `SdkCommit` to the private repository's full commit SHA, and `SdkFolder` to the
+2. **Fill in `project.psd1`:** set `SdkCommit` to the private repository's full commit SHA, and `SdkFolder` to the
    folder name, such as `v28`. To build against a newer Alibre later, add its files in a new folder and update
    both.
-4. **Create the [deploy key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys)
+3. **Create the [deploy key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys)
    and store the [secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets).**
    A key without a passphrase is needed for CI. Keep the private key out of chat logs and scripts, and delete your
    local copy afterwards. Run these in Git Bash, and replace the example names with yours:
@@ -322,9 +285,9 @@ Do this once for your add-on. You need the [GitHub CLI](https://cli.github.com),
    gh secret set ALIBRE_SDK_REPOSITORY --repo OWNER/my-addon --body "OWNER/my-addon-sdk-files"
    ```
 
-5. **Push to `main`,** and check that the Compile Add-On and Installer Test jobs pass. Then check the logs and
+4. **Push to `main`,** and check that the Compile Add-On and Installer Test jobs pass. Then check the logs and
    artifacts to confirm that no private files or key text appear.
-6. **Release a pre-release first,** following [RELEASING.md](RELEASING.md), and install it in Alibre by hand.
+5. **Release a pre-release first,** following [RELEASING.md](RELEASING.md), and install it in Alibre by hand.
 
 ## Further reading
 
