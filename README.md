@@ -19,24 +19,16 @@ This repository contains a dummy add-on for Alibre Design, written in C#, with r
 
 ## How to Start Your Own Add-On with this Repository
 
-1. On GitHub, choose **Use this template** to create your repository, then clone it.
-2. Run the included setup script to set it up with your add-on's details, which also creates your own GUIDs:
+[GETTING-STARTED.md](GETTING-STARTED.md) walks through both ways to start:
 
-   ```powershell
-   ./scripts/new-project.ps1 -AddOnName GearTools -FriendlyName "Gear Tools" -Repository you/gear-tools -Description "Creates gears."
-   ```
+- **A new add-on:** choose **Use this template**, run `scripts/new-project.ps1`, and record which template version
+  you started from.
+- **An existing add-on:** copy in the template's build, installer and CI files, and fill in `project.psd1` by hand,
+  keeping your add-on's identifier.
 
-   By default, your add-on uses the MIT License, and Alibre's Add-On Manager links to your repository for its source
-   code. The script shows the text it will use. To change it, add `-License`, `-CopyrightText` or
-   `-DescriptionDetails`, or edit `project.psd1` afterwards. Run `Get-Help ./scripts/new-project.ps1 -Detailed` for
-   examples.
-
-3. Review the changes with `git diff`, then commit and push. CI should pass straight away, testing the installer with a placeholder DLL.
-4. Replace the button and window in [`src/AddOn/AddOnInterface.cs`](src/AddOn/AddOnInterface.cs) with your add-on's real functionality.
-5. Follow [Setting up compiling in CI](BUILD-SYSTEM.md#setting-up-compiling-in-ci) so CI can compile the real add-on.
-
-Until step 5 is done, CI can't compile your add-on or publish releases. After that, [RELEASING.md](RELEASING.md)
-walks through publishing a release.
+Then follow [Setting up compiling in CI](BUILD-SYSTEM.md#setting-up-compiling-in-ci) so CI can compile the real
+add-on, and [RELEASING.md](RELEASING.md) to publish a release. GETTING-STARTED.md also covers taking template updates
+later.
 
 ## Try the dummy add-on
 

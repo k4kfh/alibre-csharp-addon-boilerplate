@@ -8,7 +8,8 @@ happens behind the scenes.
 
 You only need to do these once:
 
-1. Run `scripts/new-project.ps1`, as described in the [README](README.md#how-to-start-your-own-add-on-with-this-repository).
+1. Set up your project, as described in the template's
+   [GETTING-STARTED.md](https://github.com/k4kfh/alibre-csharp-addon-boilerplate/blob/main/GETTING-STARTED.md).
 2. Follow [Setting up compiling in CI](BUILD-SYSTEM.md#setting-up-compiling-in-ci). Releases can't run without it.
 
 On the repository's **Actions** tab, the latest run on `main` should show **Compile Add-On** and **Installer Test**
