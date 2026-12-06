@@ -149,8 +149,15 @@ Move your project into `src\AddOn\` with those names. The project file's own nam
 keep your layout, change the paths in `scripts/build.ps1` (`$addOnDir`, `AddOn.sln`, `AddOn.adc`, `AddOn.ico`) and
 `SetupIconFile` in `installer/setup.iss`. Each later template change to those lines then needs the same edit.
 
-The easiest way to meet the rest is to copy the template's `src/AddOn/AddOn.csproj` and `AddOn.sln`, then add your
-own source files and references to the project. To keep your own project file instead, it needs all of this:
+The easiest way to meet the rest is to copy the template's `src/AddOn/AddOn.csproj` and `AddOn.sln` into
+`src\AddOn\`, then:
+
+1. Move your `.cs` files there, and list them in the project's `<Compile>` items in place of `AddOnEntry.cs` and
+   `AddOnInterface.cs`. Leave out `Properties\AssemblyInfo.cs`: the build writes those attributes itself.
+2. Add any other references your code needs, and set `RootNamespace` to your own.
+3. Delete your old project and solution files.
+
+To keep your own project file instead, it needs all of this:
 
 - **An old-style (non-SDK) project** for .NET Framework 4.8. SDK-style projects aren't supported as they are: their
   output folder and generated assembly attributes differ from what the build expects.
