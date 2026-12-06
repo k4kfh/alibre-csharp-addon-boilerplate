@@ -105,7 +105,7 @@ Then, from the top of your repository:
 
 ```powershell
 Copy-Item -Recurse -Force "$template\.github", "$template\scripts", "$template\installer", "$template\deploy" -Destination .
-Copy-Item -Force "$template\project.psd1", "$template\BUILD-SYSTEM.md", "$template\RELEASING.md", "$template\GETTING-STARTED.md" -Destination .
+Copy-Item -Force "$template\project.psd1", "$template\BUILD-SYSTEM.md", "$template\RELEASING.md" -Destination .
 Remove-Item -Recurse -Force .\scripts\new-project.ps1, .\scripts\templates
 Add-Content .gitignore (Get-Content "$template\.gitignore")
 Add-Content .gitattributes (Get-Content "$template\.gitattributes")
@@ -121,7 +121,7 @@ This copies:
 | `installer/` | The Inno Setup script. |
 | `deploy/` | The manual install script, which goes into the portable ZIP. |
 | `project.psd1` | Your add-on's details. You fill it in [step 3](#3-fill-in-projectpsd1). |
-| `BUILD-SYSTEM.md`, `RELEASING.md`, `GETTING-STARTED.md` | How the build, releases and template updates work. |
+| `BUILD-SYSTEM.md`, `RELEASING.md` | How the build and releases work. |
 | `.gitignore` and `.gitattributes` lines | The Alibre lines in `.gitignore` keep Alibre's files out of your repository. |
 
 `new-project.ps1` and `scripts/templates/` are left out, because they set up a new add-on. Don't run

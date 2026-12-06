@@ -50,6 +50,6 @@ Alibre, LLC. It includes no Alibre files, and needs your own licensed copy of Al
 ## Template
 
 Made from [alibre-csharp-addon-boilerplate](https://github.com/k4kfh/alibre-csharp-addon-boilerplate). See
-[GETTING-STARTED.md](GETTING-STARTED.md#taking-template-updates) for taking template updates.
+[its guide](https://github.com/k4kfh/alibre-csharp-addon-boilerplate/blob/main/GETTING-STARTED.md#taking-template-updates) for taking template updates.
 
 Template: TAG (COMMIT)
