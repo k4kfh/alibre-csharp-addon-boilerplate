@@ -138,6 +138,8 @@ if ($License -ne 'MIT License') {
 }
 Write-Host ''
 Write-Host 'Next:'
-Write-Host '  1. Review the changes with git diff, and commit them.'
-Write-Host '  2. Change the add-on in src\AddOn, starting with the button and window in AddOnInterface.cs.'
-Write-Host '  3. Follow "Setting up compiling in CI" in BUILD-SYSTEM.md.'
+Write-Host '  1. Replace TAG and COMMIT on the last line of README.md with the template version you started from.'
+Write-Host '     See "Record the template version" in GETTING-STARTED.md.'
+Write-Host '  2. Review the changes with git diff, and commit them.'
+Write-Host '  3. Change the add-on in src\AddOn, starting with the button and window in AddOnInterface.cs.'
+Write-Host '  4. Follow "Setting up compiling in CI" in BUILD-SYSTEM.md.'

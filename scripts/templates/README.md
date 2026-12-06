@@ -46,3 +46,10 @@ See [LICENSE](LICENSE).
 
 Alibre and Alibre Design are trademarks of their owners. This project isn't affiliated with or endorsed by
 Alibre, LLC. It includes no Alibre files, and needs your own licensed copy of Alibre Design to run.
+
+## Template
+
+Made from [alibre-csharp-addon-boilerplate](https://github.com/k4kfh/alibre-csharp-addon-boilerplate). See
+[GETTING-STARTED.md](GETTING-STARTED.md#taking-template-updates) for taking template updates.
+
+Template: TAG (COMMIT)
