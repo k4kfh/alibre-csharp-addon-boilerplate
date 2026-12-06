@@ -108,8 +108,11 @@ Copy-Item -Recurse -Force "$template\.github", "$template\scripts", "$template\i
 Copy-Item -Force "$template\project.psd1", "$template\BUILD-SYSTEM.md", "$template\RELEASING.md" -Destination .
 Remove-Item -Recurse -Force .\scripts\new-project.ps1, .\scripts\templates
 Add-Content .gitignore (Get-Content "$template\.gitignore")
-Add-Content .gitattributes (Get-Content "$template\.gitattributes")
+Add-Content .gitattributes (Get-Content "$template\.gitattributes" | Where-Object { $_ -ne '* text=auto' })
 ```
+
+The template's `* text=auto` line is left out, because in an existing repository it can change the line endings of
+every file. Add it yourself if you want that.
 
 This copies:
 
@@ -233,7 +236,8 @@ and uninstalling the old one later deletes the registry value the new one needs.
 GUID, and tell people in your first release's notes to uninstall the old version before installing this one.
 
 If your old installer was made with Inno Setup and its `AppId` is a GUID, you can set `InstallerAppId` to that `AppId`
-instead, so the new Setup program upgrades the old installation in place. Inno Setup then installs into the old
+instead, so the new Setup program upgrades the old installation in place. Write it with single braces, such as
+`{46C80F03-8F3F-41B3-9615-9DF167D2C195}`, even though the `.iss` file writes it as `{{46C80F03-...}`. Inno Setup then installs into the old
 folder rather than `%ProgramData%\Alibre AddOns\<AddOnName>`, and uninstalling deletes that whole folder. Test the
 upgrade from your last release by hand: `scripts/test-installer.ps1` only tests upgrades between versions built by
 this template.
